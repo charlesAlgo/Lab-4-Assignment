@@ -21,6 +21,10 @@ import authRoutes from './routes/auth.routes.js'
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const app = express()
 
+// Render (and most cloud hosts) put a proxy in front of the app; trusting it
+// lets Express see the real protocol (https) and client IP.
+app.set('trust proxy', 1)
+
 /* ---------- middleware ---------- */
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }))
@@ -35,6 +39,11 @@ app.use(
 /* ---------- the message the assignment asks for ---------- */
 app.get('/', (req, res) => {
   res.status(200).send({ message: 'Welcome to MyPortfolio application.' })
+})
+
+/* ---------- health check (used by the cloud host to see the app is up) ---------- */
+app.get('/api/health', (req, res) => {
+  res.status(200).json({ status: 'ok', uptime: Math.round(process.uptime()) })
 })
 
 /* ---------- API routes ---------- */

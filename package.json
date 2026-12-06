@@ -1,7 +1,7 @@
 {
   "name": "myportfolio",
   "version": "1.0.0",
-  "description": "Portfolio application - full-stack MERN with roles (COMP 229 Assignment 3)",
+  "description": "Portfolio application - full-stack MERN, tested and deployed to the cloud (COMP 229 Assignment 4)",
   "author": "Charles Shalua",
   "private": true,
   "type": "module",
@@ -12,7 +12,8 @@
     "seed": "node server/seed.js",
     "client": "npm --prefix client run dev",
     "all": "concurrently \"npm run dev\" \"npm --prefix client run dev:client\"",
-    "seed:admin": "node server/seed.js --admin-only"
+    "seed:admin": "node server/seed.js --admin-only",
+    "build": "npm install --prefix client --include=dev && npm run build --prefix client"
   },
   "dependencies": {
     "cookie-parser": "^1.4.7",
@@ -25,5 +26,8 @@
   "devDependencies": {
     "concurrently": "^9.2.1",
     "nodemon": "^3.1.10"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

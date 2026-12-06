@@ -41,7 +41,13 @@ const signin = async (req, res) => {
       expiresIn: TOKEN_TTL,
     })
 
-    res.cookie('t', token, { httpOnly: true, maxAge: 24 * 60 * 60 * 1000 })
+    res.cookie('t', token, {
+      httpOnly: true,
+      maxAge: 24 * 60 * 60 * 1000,
+      sameSite: 'lax',
+      // HTTPS-only once deployed; plain http://localhost keeps working in dev
+      secure: config.env === 'production',
+    })
 
     return res.json({
       message: 'Signed in successfully',
