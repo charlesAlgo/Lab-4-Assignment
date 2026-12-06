@@ -1,6 +1,6 @@
 /**
  * Home.jsx
- * Landing page: welcome message, mission statement and buttons that lead
+ * Landing page: welcome message, mission statement, a "What's New" note and buttons that lead
  * visitors to the About Me page and the rest of the site.
  */
 import { Link } from 'react-router-dom'
@@ -43,6 +43,11 @@ function Home() {
       <section className="mission container">
         <h2>My Mission</h2>
         <blockquote className="mission-statement">{personalInfo.missionStatement}</blockquote>
+      </section>
+
+      <section className="whats-new container" aria-labelledby="whats-new-title">
+        <h2 id="whats-new-title">What&apos;s New</h2>
+        <p className="whats-new-text">{personalInfo.whatsNew}</p>
       </section>
 
       <section className="highlights container">

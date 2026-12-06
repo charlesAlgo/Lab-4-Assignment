@@ -1,4 +1,4 @@
-/* Home.css – hero banner, mission statement and quick-link cards */
+/* Home.css – hero banner, mission statement, What's New note and quick-link cards */
 
 .hero {
   background: linear-gradient(135deg, var(--color-primary-soft) 0%, #ffffff 60%);
@@ -71,6 +71,22 @@
   box-shadow: var(--shadow-card);
   font-size: 1.2rem;
   font-style: italic;
+  text-align: left;
+}
+
+.whats-new {
+  padding-block: 2rem;
+  text-align: center;
+}
+
+.whats-new-text {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 1.25rem 2rem;
+  border: 1px solid var(--color-border);
+  border-top: 4px solid var(--color-primary);
+  border-radius: var(--radius);
+  background: var(--color-surface);
   text-align: left;
 }
 
