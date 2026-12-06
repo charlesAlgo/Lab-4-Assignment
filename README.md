@@ -1,8 +1,11 @@
-# MyPortfolio — Full-Stack Portfolio (COMP 229 Assignment 3)
+# MyPortfolio — Full-Stack Portfolio (COMP 229 Assignment 4)
 
-A React front end connected to Node.js + Express REST APIs over MongoDB, with
-sign up, sign in, JWT authentication and **user / admin roles**. Built on top of
-Assignment 2 (backend) and Assignment 1 (React front end).
+**Live site: <https://cshalua-portfolio.onrender.com>**
+
+A React front end connected to Node.js + Express REST APIs over MongoDB Atlas,
+with sign up, sign in, JWT authentication and **user / admin roles**.
+Assignment 4 adds unit and end-to-end tests, performance optimization, cloud
+deployment on Render and a CI/CD pipeline. Built on top of Assignments 1–3.
 
 **Charles Shalua** · Centennial College · Fall 2026
 
@@ -112,10 +115,18 @@ with 400 (validation), 401 (no/bad token), 403 (wrong role / not owner), 404.
 
 ## 6. Testing
 
-With the server running:
+| Suite | Command | Count |
+|---|---|---|
+| Unit (Vitest + React Testing Library) | `cd client && npm test` | 32 tests |
+| End-to-end (Cypress) | `npm run e2e` (builds, starts the app, runs every spec) | 18 tests |
+| AI end-to-end (Cypress `cy.prompt()`) | `npm run cy:ai` (needs a Cypress Cloud login) | 2 tests |
+| API smoke test | `node tools/smoke-test.mjs` (server running) | 54 checks |
+
+Run the E2E suite or the smoke test against the live site:
 
 ```bash
-node tools/smoke-test.mjs
+npx cross-env CYPRESS_BASE_URL=https://cshalua-portfolio.onrender.com cypress run
+BASE_URL=https://cshalua-portfolio.onrender.com node tools/smoke-test.mjs
 ```
 
 It signs up a user, signs in as the admin from `.env`, and checks every
@@ -130,7 +141,28 @@ npm run lint
 npm run build
 ```
 
-## 7. Design notes
+## 7. Deployment and CI/CD
+
+The app runs on **Render** as a single web service; the database is **MongoDB Atlas**.
+
+| Render setting | Value |
+|---|---|
+| Build command | `npm install && npm run build` (builds the React app into `client/dist`) |
+| Start command | `npm start` (Express serves the API and the built React app) |
+| Health check | `/api/health` |
+| Environment | `NODE_ENV=production`, `MONGODB_URI`, `JWT_SECRET`, `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` |
+| Auto-deploy | on every commit to `main` |
+
+Pipeline: feature branch → pull request → **GitHub Actions CI** (lint, unit
+tests, build, server health check; `.github/workflows/ci.yml`) → merge into
+`main` → **Render deploys automatically**.
+
+Atlas *Network Access* must allow `0.0.0.0/0`, because Render's outbound IPs change.
+
+Performance results (Lighthouse mobile 90 → 100) are in
+[`docs/PERFORMANCE.md`](docs/PERFORMANCE.md).
+
+## 8. Design notes
 
 - **Roles live in the token and the database.** `role` is in the JWT payload
   so guards need no DB call; `/auth/me` re-reads it from MongoDB on page load,
