@@ -17,6 +17,9 @@ export const personalInfo = {
     "Hi, I'm Charles, an AI engineer in Toronto. I build AI systems that read real documents, like electrical drawings, and draft the work for a person to check and approve.",
   missionStatement:
     'My mission is to build AI that people can trust: tested against real results, honest about its limits, and always leaving the final decision to a person.',
+  // "What's New" note shown on the Home page under the mission statement
+  whatsNew:
+    'This portfolio is now covered by automated tests (Vitest unit tests and Cypress end-to-end tests) and deploys automatically to the cloud every time a change is merged into main.',
   // Short paragraphs shown on the About page
   aboutParagraphs: [
     "I'm an AI engineer based in Toronto and the founder of Data-Life Tech, where I build AI systems for electrical contractors. My systems read drawings, count devices and draft estimates and contracts, and the estimator checks and approves everything before it goes out.",
