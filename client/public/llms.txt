@@ -1,0 +1,17 @@
+# Charles Shalua | Portfolio
+
+> Personal portfolio of Charles Shalua: projects, education, services and a contact form.
+
+The site is a single-page React app (hash routes) backed by a REST API.
+
+## Pages
+- [Home](/#/): welcome and mission statement
+- [About Me](/#/about): background and resume
+- [Projects](/#/projects): current and past projects
+- [Education](/#/education): qualifications
+- [Services](/#/services): services offered
+- [Contact](/#/contact): send a message
+
+## Public API (read-only)
+- [Projects](/api/projects): JSON list of projects
+- [Qualifications](/api/qualifications): JSON list of qualifications
