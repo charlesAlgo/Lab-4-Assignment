@@ -1,6 +1,6 @@
 /* index.css – global design tokens, resets and shared utility classes */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap');
+/* Fonts are self-hosted (imported in main.jsx) - no render-blocking request to Google Fonts. */
 
 :root {
   --color-primary: #2563eb;

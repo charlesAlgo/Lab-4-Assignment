@@ -7,3 +7,8 @@ npm-debug.log*
 
 # Assignment screenshots (kept locally, submitted in the Word doc)
 Screenshot_Final/
+
+# Cypress output (videos/screenshots are attached to the Word doc, not committed)
+cypress/videos/
+cypress/screenshots/
+cypress.env.json
