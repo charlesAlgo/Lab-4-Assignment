@@ -31,7 +31,9 @@ const buildCrudController = (Model, label) => {
 
   const list = async (req, res) => {
     try {
-      const docs = await Model.find().sort({ created: -1 })
+      // lean(): plain JSON objects instead of full Mongoose documents - this
+      // list is only read and sent, so the extra document machinery is waste.
+      const docs = await Model.find().sort({ created: -1 }).lean()
       res.json(docs)
     } catch (err) {
       res.status(400).json({ error: errorHandler.getErrorMessage(err) })

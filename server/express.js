@@ -8,6 +8,8 @@
 import express from 'express'
 import cors from 'cors'
 import cookieParser from 'cookie-parser'
+import compression from 'compression'
+import helmet from 'helmet'
 import path from 'path'
 import { fileURLToPath } from 'url'
 
@@ -26,6 +28,18 @@ const app = express()
 app.set('trust proxy', 1)
 
 /* ---------- middleware ---------- */
+// Performance + security (Assignment 4): gzip every text response, and send
+// the standard security headers (CSP, HSTS, no-sniff, ...). The app loads
+// nothing from other domains, so Helmet's default CSP fits it, except for
+// upgrade-insecure-requests: that would rewrite the lazily loaded page chunks
+// to https:// when the production build runs locally over http. Render already
+// serves HTTPS only, so the directive adds nothing there.
+app.use(compression())
+app.use(
+  helmet({
+    contentSecurityPolicy: { directives: { upgradeInsecureRequests: null } },
+  })
+)
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }))
 app.use(cookieParser())
@@ -61,10 +75,24 @@ app.use('/', authRoutes)
 /* ---------- production: serve the built React app ---------- */
 if (config.env === 'production') {
   const clientDist = path.join(__dirname, '..', 'client', 'dist')
-  app.use(express.static(clientDist))
-  app.get(/^(?!\/api|\/auth).*/, (req, res) =>
-    res.sendFile(path.join(clientDist, 'index.html'))
+
+  // Vite puts a content hash in every file name under /assets, so those files
+  // never change: browsers may cache them for a year without asking again.
+  app.use(
+    '/assets',
+    express.static(path.join(clientDist, 'assets'), { immutable: true, maxAge: '1y' })
   )
+  // Everything else (index.html, images, robots.txt) is revalidated on each
+  // visit, so a new deployment shows up on the next page load.
+  app.use(express.static(clientDist, { maxAge: 0, setHeaders: (res) => res.setHeader('Cache-Control', 'no-cache') }))
+
+  // Page URLs fall back to the React app. A request for a missing *file*
+  // (anything with an extension, e.g. /manifest.json) gets a real 404 instead
+  // of the HTML page, which crawlers and Lighthouse would misread.
+  app.get(/^(?!\/api|\/auth)[^.]*$/, (req, res) => {
+    res.setHeader('Cache-Control', 'no-cache')
+    res.sendFile(path.join(clientDist, 'index.html'))
+  })
 }
 
 /* ---------- 404 for anything unmatched under /api ---------- */

@@ -21,10 +21,12 @@
     "e2e": "npm run build && start-server-and-test start:prod http://localhost:3000/api/health cy:run"
   },
   "dependencies": {
+    "compression": "^1.8.2",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",
     "dotenv": "^17.2.3",
     "express": "^5.1.0",
+    "helmet": "^8.3.0",
     "jsonwebtoken": "^9.0.2",
     "mongoose": "^8.20.1"
   },

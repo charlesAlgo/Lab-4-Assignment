@@ -11,7 +11,7 @@ export const personalInfo = {
   legalName: 'Charles Shalua',
   initials: 'CS',
   jobTitle: 'AI Engineer',
-  profileImage: 'images/profile.png',
+  profileImage: 'images/profile.webp',
   resumeFile: 'resume.pdf',
   welcomeMessage:
     "Hi, I'm Charles, an AI engineer in Toronto. I build AI systems that read real documents, like electrical drawings, and draft the work for a person to check and approve.",
