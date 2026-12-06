@@ -50,8 +50,8 @@ const run = async () => {
   console.log(`\nSmoke test against ${BASE}\n`)
 
   // ---- welcome message -------------------------------------------------
-  let r = await call('GET', '/')
-  check('GET /  welcome message', r.status === 200 && /Welcome to MyPortfolio/.test(r.data?.message || ''), JSON.stringify(r.data))
+  let r = await call('GET', '/api')
+  check('GET /api  welcome message', r.status === 200 && /Welcome to MyPortfolio/.test(r.data?.message || ''), JSON.stringify(r.data))
 
   // ---- sign up + sign in as a regular user -----------------------------
   console.log('\n  --- user account ---')

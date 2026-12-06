@@ -37,9 +37,14 @@ app.use(
 )
 
 /* ---------- the message the assignment asks for ---------- */
-app.get('/', (req, res) => {
+// In development "/" answers with this JSON message, as Assignment 2 required.
+// In production "/" must serve the React app instead, so the message is also
+// available at /api in every environment.
+const welcome = (req, res) => {
   res.status(200).send({ message: 'Welcome to MyPortfolio application.' })
-})
+}
+app.get('/api', welcome)
+if (config.env !== 'production') app.get('/', welcome)
 
 /* ---------- health check (used by the cloud host to see the app is up) ---------- */
 app.get('/api/health', (req, res) => {

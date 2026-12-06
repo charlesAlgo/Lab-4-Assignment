@@ -13,7 +13,12 @@
     "client": "npm --prefix client run dev",
     "all": "concurrently \"npm run dev\" \"npm --prefix client run dev:client\"",
     "seed:admin": "node server/seed.js --admin-only",
-    "build": "npm install --prefix client --include=dev && npm run build --prefix client"
+    "build": "npm install --prefix client --include=dev && npm run build --prefix client",
+    "start:prod": "cross-env NODE_ENV=production node server.js",
+    "cy:open": "cypress open --e2e",
+    "cy:run": "cypress run --e2e",
+    "cy:ai": "cross-env CYPRESS_AI=1 cypress open --e2e",
+    "e2e": "npm run build && start-server-and-test start:prod http://localhost:3000/api/health cy:run"
   },
   "dependencies": {
     "cookie-parser": "^1.4.7",
@@ -25,7 +30,10 @@
   },
   "devDependencies": {
     "concurrently": "^9.2.1",
-    "nodemon": "^3.1.10"
+    "cross-env": "^10.1.0",
+    "cypress": "^16.5.0",
+    "nodemon": "^3.1.10",
+    "start-server-and-test": "^3.0.13"
   },
   "engines": {
     "node": ">=20"
